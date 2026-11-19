@@ -11,7 +11,7 @@ tracked file sits at the path it should occupy in your home directory, and
 - [Ripgrep](https://github.com/BurntSushi/ripgrep), [GitHub CLI (gh)](https://cli.github.com/)
 - [Herdr](https://herdr.dev) with basic QOL configs
 - [Codex](https://developers.openai.com/codex) configured with AGENTS.md, MCP servers, and skills
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sharing configuration from Codex, plus hooks and a custom statusline
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sharing configuration from Codex, MCPs, hooks and a custom statusline
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) build pipeline and serving utilities
 - Rust toolchain (`rustup`/`cargo`) on `PATH`, plus the `rust-analyzer-lsp` Claude Code plugin for language support
 
@@ -51,6 +51,12 @@ Put shared shell settings in `.bashrc` and zsh-specific settings in `.zshrc`.
 
 - `.agents/skills/` is the single source of truth for Claude Code too. The repo
   commits a relative symlink `.claude/skills → ../.agents/skills`.
+
+## MCP servers
+
+Claude Code and Codex configure Firefox and GitHub. Claude Code also configures
+Reddit. See [.claude/.mcp.json](.claude/.mcp.json) and
+[.codex/config.toml](.codex/config.toml).
 
 ## Local LLM & Claude Integration
 
