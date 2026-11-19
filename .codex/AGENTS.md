@@ -12,6 +12,7 @@
 ## Git
 - Keep commit messages simple and descriptive
 - Don't fetch github URLs directly; use the `gh` CLI or GitHub MCP tools (`mcp__github__*`) if available.
+- Do NOT stage, commit, or push changes unless the user has explicitly requested doing so
 
 # Environment
 - Use `$TMPDIR` for temporary files.
