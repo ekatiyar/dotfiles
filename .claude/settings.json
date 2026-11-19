@@ -7,15 +7,14 @@
     "DISABLE_TELEMETRY": "1",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "64000",
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "_ZO_DOCTOR": "0"
+    "_ZO_DOCTOR": "0",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
       "Bash(awk:*)",
@@ -140,7 +139,7 @@
       "mcp__github__pull_request_review_write"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "PreToolUse": [
       {
@@ -208,15 +207,16 @@
     "fable": {
       "effortLevel": "medium"
     },
-    "claude-opus-5-5": {
+    "opus": {
+      "effortLevel": "high"
+    },
+    "sonnet": {
       "effortLevel": "high"
     }
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "showClearContextOnPlanAccept": true,
-  "askUserQuestionTimeout": "never",
-  "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "theme": "auto",
