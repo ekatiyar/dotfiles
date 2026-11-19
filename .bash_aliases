@@ -12,7 +12,7 @@ alias rclaude='claude --settings '"'"'{"env": {"DISABLE_TELEMETRY": ""}}'"'"''
 
 # Codex
 alias luna='codex --model gpt-5.6-luna'
-alias astra='codex --model gpt-6-astra -c model_reasoning_effort=medium'
+alias astra='codex --model gpt-6-astra -c model_reasoning_effort=medium -c plan_mode_reasoning_effort=medium'
 alias terra='codex --model gpt-6.1-terra'
 
 # Local LLMs
