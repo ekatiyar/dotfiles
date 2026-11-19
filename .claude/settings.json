@@ -137,8 +137,7 @@
       "mcp__github__add_comment_to_pending_review",
       "mcp__github__create_pull_request",
       "mcp__github__pull_request_review_write"
-    ],
-    "defaultMode": "default"
+    ]
   },
   "model": "opus",
   "hooks": {
