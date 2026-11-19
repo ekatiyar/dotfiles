@@ -107,6 +107,7 @@
     "ask": [
       "Bash(gh api:*)",
       "Bash(gh pr create:*)",
+      "Bash(git* add*)",
       "Bash(git* branch -D*)",
       "Bash(git* branch -d*)",
       "Bash(git* checkout -- *)",
