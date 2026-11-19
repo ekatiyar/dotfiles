@@ -38,16 +38,10 @@ an existing file into the checkout, review it with `git diff`.
 
 ## Shell layout
 
-`.zshrc` sources `~/.bashrc`, so the shared shell setup lives in one place:
+`.zshrc` loads `.bashrc`, which sources `.bash_aliases` and `.bash_functions`.
+Put shared shell settings in `.bashrc` and zsh-specific settings in `.zshrc`.
 
-- `.bashrc` — PATH and environment configuration plus shared shell sources
-- `.bash_aliases` — simple command aliases
-- `.bash_functions` — multi-line helpers for `iwatch` and worktree-aware Git
-  commands
-- `.llama_functions` — `llmb` and `llama-router` bash functions
-- `.zshrc` — Oh My Zsh and plugins
-- `.config/herdr/config.toml` — sets the shell to `zsh` and configures layout
-  and QOL keybindings
+- `.llama_functions` defines `llmb` and `llama-router`.
 
 ## Agent Skills
 

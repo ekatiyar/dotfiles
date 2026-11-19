@@ -125,6 +125,7 @@ export TMPDIR="${TMPDIR:-/tmp}"
 
 # Rebuildable caches live in a tmp directory
 export XDG_CACHE_HOME="$TMPDIR/$USER/cache"
+export CCACHE_DIR="$TMPDIR/$USER/ccache"
 
 # Helper function to add directory to PATH if not already present
 add_to_path() {
