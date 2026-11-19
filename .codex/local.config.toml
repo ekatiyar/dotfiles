@@ -10,9 +10,11 @@ name = "llama.cpp"
 wire_api = "responses"
 
 [mcp_servers.duckduckgo-search]
+default_tools_approval_mode = "writes"
 args = ["duckduckgo-mcp-server"]
 command = "uvx"
 
 [mcp_servers.reddit]
+default_tools_approval_mode = "writes"
 args = ["simple-reddit-mcp"]
 command = "uvx"

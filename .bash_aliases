@@ -13,7 +13,8 @@ alias rclaude='claude --settings '"'"'{"env": {"DISABLE_TELEMETRY": ""}}'"'"''
 # Codex
 alias luna='codex --model gpt-5.6-luna'
 alias astra='codex --model gpt-6-astra -c model_reasoning_effort=medium'
+alias terra='codex --model gpt-6.1-terra'
 
 # Local LLMs
-alias lclclaude='CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1" CLAUDE_CODE_ATTRIBUTION_HEADER="0" ANTHROPIC_BASE_URL="http://127.0.0.1:8080" ANTHROPIC_API_KEY="local_token" ANTHROPIC_MODEL="opus" ANTHROPIC_DEFAULT_FABLE_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_SONNET_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen3.5-4b" CLAUDE_CODE_DISABLE_1M_CONTEXT="1" claude --mcp-config "$HOME/.claude/lclclaude.mcp.json" --exclude-dynamic-system-prompt-sections --effort high --settings '"'"'{"permissions":{"disableAutoMode":"disable"}}'"'"''
+alias lclclaude='CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1" CLAUDE_CODE_ATTRIBUTION_HEADER="0" CLAUDE_CODE_AUTO_MODE_SERVER="0" ANTHROPIC_BASE_URL="http://127.0.0.1:9931" ANTHROPIC_API_KEY="local_token" ANTHROPIC_DEFAULT_FABLE_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_SONNET_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen3.5-4b" CLAUDE_CODE_DISABLE_1M_CONTEXT="1" claude --mcp-config "$HOME/.claude/lclclaude.mcp.json" --exclude-dynamic-system-prompt-sections'
 alias lclcodex='codex --profile local'

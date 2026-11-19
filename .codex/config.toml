@@ -1,5 +1,7 @@
 # Core
-model = "gpt-6.1-sol"
+sandbox_mode = "workspace-write"
+approvals_reviewer = "auto_review"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 notify = ["bash", "-lc", "printf '\\007' > /dev/tty"]
 personality = "pragmatic"
@@ -40,7 +42,7 @@ hide_rate_limit_model_nudge = true
 auto_recap = false
 notification_method = "bel"
 notifications = ["approval-requested"]
-status_line = ["current-dir", "git-branch", "model-with-reasoning", "context-used", "five-hour-limit", "weekly-limit", "approval-mode"]
+status_line = ["current-dir", "git-branch", "model-with-reasoning", "context-used", "context-window-size", "five-hour-limit", "weekly-limit", "approval-mode"]
 status_line_use_colors = true
 screen_reader_detection_done = true
 
@@ -49,6 +51,10 @@ next_permission_mode = "alt-p"
 
 [tui.model_availability_nux]
 "gpt-6.1-sol" = 4
+
+# Connected apps
+[apps._default]
+default_tools_approval_mode = "writes"
 
 # MCP servers
 [mcp_servers.github]
