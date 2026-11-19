@@ -203,7 +203,6 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true
   },
-  "alwaysThinkingEnabled": true,
   "effortLevel": "high",
   "modelSettings": {
     "fable": {
