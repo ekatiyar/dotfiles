@@ -11,7 +11,7 @@ tracked file sits at the path it should occupy in your home directory, and
 - [Ripgrep](https://github.com/BurntSushi/ripgrep), [GitHub CLI (gh)](https://cli.github.com/)
 - [Herdr](https://herdr.dev) with basic QOL configs
 - [Codex](https://developers.openai.com/codex) configured with AGENTS.md, MCP servers, and skills
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sharing configuration from Codex, plus hooks and a custom statusline
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sharing configuration from Codex, MCPs, hooks and a custom statusline
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) build pipeline and serving utilities
 
 ## Requirements
