@@ -34,7 +34,6 @@ auto_recap = false
 notification_method = "bel"
 notifications = ["approval-requested"]
 status_line = ["current-dir", "git-branch", "model-with-reasoning", "context-used", "context-window-size", "five-hour-limit", "weekly-limit", "approval-mode"]
-status_line_use_colors = true
 
 [tui.keymap.chat]
 next_permission_mode = "alt-p"

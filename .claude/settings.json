@@ -201,7 +201,6 @@
     "command": "bash ~/.claude/subagent-statusline.sh"
   },
   "enabledPlugins": {},
-  "alwaysThinkingEnabled": true,
   "effortLevel": "high",
   "modelSettings": {
     "fable": {
