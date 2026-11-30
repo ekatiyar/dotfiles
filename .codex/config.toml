@@ -72,6 +72,19 @@ disabled_tools = [
 ]
 env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
 
+[mcp_servers.firefox]
+command = "npx"
+args = ["--yes", "@mozilla/firefox-devtools-mcp@0.10.7", "--connect-existing", "--marionette-port", "2828"]
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+default_tools_approval_mode = "writes"
+disabled_tools = [
+    "install_extension",
+    "set_logpoint",
+    "uninstall_extension",
+]
+tools.evaluate_script = { approval_mode = "prompt" }
+
 [projects."/home/easha/dotfiles"]
 trust_level = "trusted"
 
