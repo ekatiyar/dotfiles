@@ -154,7 +154,6 @@
       "Bash(kill:*)",
       "Bash(pkill:*)",
       "Bash(rm:*)",
-      "mcp__firefox__evaluate_script",
       "mcp__firefox__upload_file_by_uid",
       "mcp__github__add_comment_to_pending_review",
       "mcp__github__create_pull_request",
