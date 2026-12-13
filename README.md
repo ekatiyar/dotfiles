@@ -12,7 +12,6 @@ tracked file sits at the path it should occupy in your home directory, and
 - [Herdr](https://herdr.dev) with basic QOL configs
 - [Codex](https://developers.openai.com/codex) configured with AGENTS.md, MCP servers, and skills
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) sharing configuration from Codex, MCPs, hooks and a custom statusline
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) build pipeline and serving utilities
 - Rust toolchain (`rustup`/`cargo`) on `PATH`, plus the `rust-analyzer-lsp` Claude Code plugin for language support
 
 ## Requirements
@@ -42,8 +41,6 @@ an existing file into the checkout, review it with `git diff`.
 `.zshrc` loads `.bashrc`, which sources `.bash_aliases` and `.bash_functions`.
 Put shared shell settings in `.bashrc` and zsh-specific settings in `.zshrc`.
 
-- `.llama_functions` defines `llmb` and `llama-router`.
-
 ## Agent Skills
 
 - Third-party skills come from upstream repos checked out as submodules under
@@ -60,10 +57,10 @@ Reddit. See [.claude/.mcp.json](.claude/.mcp.json) and
 
 ## Local LLM & Claude Integration
 
-- `llmb` — pulls latest and builds `llama-cli`/`llama-server`
-- `llama-router` — serves model presets from `.config/llama.cpp/preset.ini`
-- `lclclaude` alias — routes all Claude Code model tiers to local llama.cpp presets
-- `lclcodex` alias — runs Codex through the local llama.cpp profile
+- `vllm-serve` serves Qwen4 via vLLM on 127.0.0.1:8000
+- `lclclaude` / `lclcodex` aliases — point Claude Code and Codex at the running vLLM server
+
+Weights, runtime, and tuning details live in [.config/vllm/README.md](.config/vllm/README.md).
 
 ### WSL tuning (one-time manual step, requires root) - NOT part of `setup.sh`
 

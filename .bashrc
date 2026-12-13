@@ -156,8 +156,8 @@ if [ -f ~/.bash_functions ]; then
     . ~/.bash_functions
 fi
 
-if [ -f ~/.llama_functions ]; then
-    . ~/.llama_functions
+if [ -f ~/.agent_functions ]; then
+    . ~/.agent_functions
 fi
 
 # Fzf Config (only needed in bash shell; zsh loads w/ plugin)
@@ -174,9 +174,6 @@ export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git/' --ignor
 
 # GitHub token for MCP server
 export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token)"
-
-# llama.cpp model cache
-export LLAMA_CACHE="$HOME/repo/models"
 
 # Machine-local secrets (untracked; see ~/.secrets)
 if [ -f "$HOME/.secrets" ]; then

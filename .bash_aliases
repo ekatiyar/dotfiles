@@ -16,5 +16,14 @@ alias astra='codex --model gpt-6.3-astra -c model_reasoning_effort=medium -c pla
 alias terra='codex --model gpt-6.1-terra'
 
 # Local LLMs
-alias lclclaude='CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1" CLAUDE_CODE_ATTRIBUTION_HEADER="0" CLAUDE_CODE_AUTO_MODE_SERVER="0" ANTHROPIC_BASE_URL="http://127.0.0.1:9931" ANTHROPIC_API_KEY="local_token" ANTHROPIC_DEFAULT_FABLE_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_SONNET_MODEL="qwen3.8-27b" ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen3.5-4b" CLAUDE_CODE_DISABLE_1M_CONTEXT="1" claude --mcp-config "$HOME/.claude/lclclaude.mcp.json" --exclude-dynamic-system-prompt-sections'
-alias lclcodex='codex --profile local'
+alias lclclaude='_vllm_window=$(_vllm_context_window) &&
+    ANTHROPIC_AUTH_TOKEN="$(<"${XDG_DATA_HOME:-$HOME/.local/share}/qwen4-vllm/api-key")" \
+    CLAUDE_CODE_MAX_CONTEXT_TOKENS="$_vllm_window" CLAUDE_CODE_AUTO_COMPACT_WINDOW="$_vllm_window" \
+    env -u ANTHROPIC_API_KEY claude --model local-vllm --effort high \
+        --settings "$HOME/.config/vllm/claude.json" \
+        --mcp-config "$HOME/.claude/.mcp.json" "$HOME/.claude/lclclaude.mcp.json" \
+        --exclude-dynamic-system-prompt-sections'
+alias lclcodex='_vllm_window=$(_vllm_context_window) &&
+    QWEN4_VLLM_API_KEY="$(<"${XDG_DATA_HOME:-$HOME/.local/share}/qwen4-vllm/api-key")" \
+    codex --profile vllm -c "model_context_window=$_vllm_window" \
+        -c "model_auto_compact_token_limit=$((_vllm_window * 9 / 10))"'

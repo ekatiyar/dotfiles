@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8000",
+    "API_TIMEOUT_MS": "1200000",
+    "ANTHROPIC_MODEL": "local-vllm",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "local-vllm",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "local-vllm",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "local-vllm",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "local-vllm",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "local-vllm",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
+    "CLAUDE_CODE_AUTO_MODE_MODEL": "local-vllm",
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+  }
+}

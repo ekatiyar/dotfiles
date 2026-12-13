@@ -1,13 +1,17 @@
-model = "qwen3.8-27b"
-model_context_window = 200000
-model_provider = "llama_cpp"
+model = "local-vllm"
+model_provider = "local_vllm"
 model_reasoning_effort = "high"
 web_search = "live"
 
-[model_providers.llama_cpp]
-base_url = "http://127.0.0.1:9931/v1"
-name = "llama.cpp"
+[model_providers.local_vllm]
+name = "Local vLLM"
+base_url = "http://127.0.0.1:8000/v1"
+env_key = "QWEN4_VLLM_API_KEY"
 wire_api = "responses"
+stream_idle_timeout_ms = 1200000
+
+[model_providers.local_vllm.capabilities]
+remote_compaction = "unsupported"
 
 [mcp_servers.duckduckgo-search]
 default_tools_approval_mode = "writes"

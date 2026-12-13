@@ -1,0 +1,103 @@
+_vllm_context_window() {
+    local key_file="${XDG_DATA_HOME:-$HOME/.local/share}/qwen4-vllm/api-key"
+    local api_key models window
+    if [ ! -r "$key_file" ] || ! api_key=$(<"$key_file") || [ -z "$api_key" ]; then
+        printf 'vLLM API key is missing or unreadable. Start vllm-serve to create it.\n' >&2
+        return 1
+    fi
+
+    if ! models=$(printf 'Authorization: Bearer %s\n' "$api_key" |
+        curl -q --silent --fail --max-time 3 --noproxy 127.0.0.1 --header @- \
+            http://127.0.0.1:8000/v1/models); then
+        printf 'Could not query vLLM at 127.0.0.1:8000. Start vllm-serve or wait for startup.\n' >&2
+        return 1
+    fi
+
+    if ! window=$(jq -ers '
+        select(length == 1)
+        | [.[0].data[] | select(.id == "local-vllm") | .max_model_len]
+        | select(length == 1)
+        | .[0]
+        | numbers
+        | select(. > 0 and . <= 9007199254740991 and . == floor)
+        | floor
+    ' <<< "$models" 2>/dev/null); then
+        printf 'vLLM did not report a valid max_model_len for local-vllm.\n' >&2
+        return 1
+    fi
+    printf '%s\n' "$window"
+}
+
+vllm-serve() (
+    set -eo pipefail
+    umask 077
+    local data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/qwen4-vllm"
+    local model_root="$HOME/repo/models"
+    local log_file="$HOME/vllm-serve.log" gpu_pid
+    local model_dir=qwen4-nvfp4
+    case "${1:-}" in
+        qwen4) shift ;;
+        ''|-*) ;;
+        *) printf 'Usage: vllm-serve [qwen4] [vLLM options]\n' >&2; return 2 ;;
+    esac
+    case "${1:-}" in
+        -h|--help|--help=*) exec "$data_dir/venv/bin/vllm" serve "$@" ;;
+    esac
+    if [ ! -x "$data_dir/venv/bin/vllm" ] || [ ! -f "$data_dir/$model_dir.ready" ]; then
+        printf 'qwen4 install is incomplete in %s\n' "$data_dir" >&2
+        return 1
+    fi
+    exec 9>"$data_dir/serve.lock"
+    if ! flock -n 9; then
+        printf 'vLLM is already running or starting.\n' >&2
+        return 1
+    fi
+
+    [ -s "$data_dir/api-key" ] || openssl rand -hex 32 > "$data_dir/api-key"
+    VLLM_API_KEY=$(<"$data_dir/api-key")
+    export VLLM_API_KEY
+    export PATH="$data_dir/venv/bin:$PATH" CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
+    local headers="$data_dir/python-headers/usr/include"
+    if [ -f "$headers/python3.14/Python.h" ]; then
+        export CPATH="$headers/python3.14:$headers${CPATH:+:$CPATH}"
+    fi
+    export HF_HUB_OFFLINE=1 HF_HOME="$data_dir/hf" VLLM_NO_USAGE_STATS=1
+    export VLLM_CACHE_ROOT="$data_dir/cache" TRITON_CACHE_DIR="$data_dir/triton"
+    # TODO: Switch back to Rust once Codex screenshot tool results work.
+    # https://github.com/vllm-project/vllm/pull/69671
+    export VLLM_USE_RUST_FRONTEND=0 NCCL_P2P_DISABLE=1
+
+    if command -v nvidia-smi >/dev/null 2>&1; then
+        (
+            while true; do
+                nvidia-smi --query-gpu=timestamp,name,utilization.gpu,utilization.memory,memory.used,memory.total,temperature.gpu,power.draw \
+                    --format=csv,noheader || true
+                sleep 60
+            done
+        ) 9>&- >> "$log_file" 2>&1 &
+        gpu_pid=$!
+        trap 'kill "$gpu_pid" 2>/dev/null || true' EXIT
+    fi
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+
+    {
+        if ! UV_CACHE_DIR="$data_dir/uv-cache" uv pip install --python "$data_dir/venv/bin/python" \
+            --torch-backend cu132 --index https://wheels.vllm.ai/nightly/cu132 \
+            --prerelease allow --upgrade-package vllm vllm; then
+            printf 'Update failed. Trying the installed vLLM.\n' >&2
+        fi
+        exec "$data_dir/venv/bin/vllm" serve "$model_root/$model_dir" \
+            --host 127.0.0.1 --port 8000 --served-model-name qwen4 local-vllm \
+            --tensor-parallel-size 2 --disable-custom-all-reduce \
+            --cpu-offload-gb 1 --cpu-offload-params visual \
+            --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1]}' \
+            --kernel_config.enable_jit_warmup=False \
+            --max-model-len 262144 --max-num-seqs 1 --enable-prefix-caching \
+            --disable-flashinfer-autotune --enable-auto-tool-choice \
+            --trust-remote-code --gpu-memory-utilization 0.84 --kv-cache-dtype auto \
+            --attention-config.indexer_kv_dtype bf16 --mamba-ssm-cache-dtype bfloat16 \
+            --speculative-config '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":false}' \
+            --max-num-batched-tokens 4096 --tool-call-parser qwen4 --reasoning-parser qwen4 "$@"
+    } 2>&1 | tee -a "$log_file"
+)
