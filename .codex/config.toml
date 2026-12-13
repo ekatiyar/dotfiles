@@ -15,6 +15,7 @@ writable_roots = ["~/.codex/plans"]
 
 # Behavior
 [features]
+hooks = true
 # TODO: Remove once https://github.com/herdrdev/herdr/issues/4649 fixed
 daemon_auto_start = false
 
@@ -91,10 +92,13 @@ trust_level = "trusted"
 [projects."/home/easha/repo/tbtt"]
 trust_level = "trusted"
 
-[projects."/home/easha/repo/benchmarks"]
+[projects."/home/easha/repo/vibe-pages"]
 trust_level = "trusted"
 
-[projects."/home/easha/repo/vibe-pages"]
+[projects."/home/easha/repo/browser-control"]
+trust_level = "trusted"
+
+[projects."/home/easha/repo/codenames-mcp"]
 trust_level = "trusted"
 
 [hooks.state]
